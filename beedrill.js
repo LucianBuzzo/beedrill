@@ -175,7 +175,7 @@
     var newObject = {};
     keys = this.isString(keys) ? [keys] : keys;
     keys.forEach(function(v) {
-      if (object.hasOwnProperty(v)) {
+      if (hasOwnProperty.call(object, v)) {
         newObject[v] = object[v];
       }
     });
