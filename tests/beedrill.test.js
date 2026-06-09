@@ -134,6 +134,15 @@ T.block('When using the "pick" method:', function() {
   T.assert(result2.hasOwnProperty('foo') && result2.hasOwnProperty('bar'), 'If the keys argument is an array, the returned object should contain the chosen property');
 
   T.assert(Object.keys(result2).length === 2 && !result2.hasOwnProperty('hello'), 'If the keys argument is an array, the returned object should only contain the chosen property');
+
+  let awkwardObj = {
+    hasOwnProperty: 123,
+    foo: 'bar'
+  };
+
+  let awkwardResult = B.pick(awkwardObj, 'foo');
+
+  T.assert(awkwardResult.foo === 'bar', 'It should pick properties even when object.hasOwnProperty is shadowed');
 });
 
 
